@@ -90,7 +90,15 @@ def text_block_height(lines, fnt, gap):
     return len(lines) * (fnt.size + gap) - gap if lines else 0
 
 
-def render_slide(slide, index, total, base_dir):
+def paste_with_shadow(canvas, img, xy):
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    mask = img.split()[3].point(lambda a: int(a * 0.75))
+    shadow.paste(Image.new("RGBA", img.size, (0, 0, 0, 255)), xy, mask)
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
+    canvas.alpha_composite(img, xy)
+
+
+def render_slide(slide, index, total, base_dir, spec_opts):
     if slide.get("photo"):
         img = Image.open(base_dir / slide["photo"]).convert("RGB")
         if slide.get("rotate"):
@@ -111,12 +119,19 @@ def render_slide(slide, index, total, base_dir):
     shadow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = Shadowed(ImageDraw.Draw(text_layer), ImageDraw.Draw(shadow_layer))
 
-    # 상단 브랜드 태그와 페이지 번호
-    tag_font = font("Bold", 30)
-    tag = "정현상회 · 연안부두 어시장 50년"
-    tw = draw.textlength(tag, font=tag_font)
-    plain.rounded_rectangle((56, 56, 56 + tw + 44, 56 + 58), radius=29, fill=YELLOW)
-    plain.text((78, 68), tag, font=tag_font, fill=NAVY)
+    # 상단 로고(없으면 텍스트 태그)와 페이지 번호
+    logo_path = spec_opts.get("logo")
+    if logo_path and not slide.get("big_logo"):
+        logo = Image.open(base_dir / logo_path).convert("RGBA")
+        lw = 340
+        logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+        paste_with_shadow(canvas, logo, (48, 48))
+    elif not logo_path:
+        tag_font = font("Bold", 30)
+        tag = "정현상회 · 연안부두 어시장 50년"
+        tw = plain.textlength(tag, font=tag_font)
+        plain.rounded_rectangle((56, 56, 56 + tw + 44, 56 + 58), radius=29, fill=YELLOW)
+        plain.text((78, 68), tag, font=tag_font, fill=NAVY)
     page = f"{index}/{total}"
     pf = font("Bold", 28)
     pw = plain.textlength(page, font=pf)
@@ -139,27 +154,43 @@ def render_slide(slide, index, total, base_dir):
     x = 64
     y = (H - 110 - block) if pos == "bottom" else 190
     if pos == "center":
+        if slide.get("big_logo") and spec_opts.get("logo_large"):
+            lg = Image.open(base_dir / spec_opts["logo_large"])
+            block += round(lg.height * 560 / lg.width) + 70
         y = (H - block) // 2
 
+    if slide.get("big_logo") and spec_opts.get("logo_large"):
+        big = Image.open(base_dir / spec_opts["logo_large"]).convert("RGBA")
+        bw = 560
+        big = big.resize((bw, round(big.height * bw / big.width)), Image.LANCZOS)
+        paste_with_shadow(canvas, big, ((W - bw) // 2, y))
+        y += big.height + 70
     if kicker:
         kw = plain.textlength(kicker, font=kicker_f)
         plain.rounded_rectangle((x - 4, y - 10, x + kw + 28, y + kicker_f.size + 12), radius=10, fill=(*NAVY, 255))
         draw.text((x + 12, y - 2), kicker, font=kicker_f, fill=YELLOW)
         y += kicker_f.size + 28
+    centered = bool(slide.get("big_logo"))
+
+    def line_x(line, fnt):
+        if not centered:
+            return x
+        return (W - draw.textlength(line.replace("{", "").replace("}", ""), fnt)) / 2
+
     for line in head:
-        draw_marked(draw, (x, y), line, head_f)
+        draw_marked(draw, (line_x(line, head_f), y), line, head_f)
         y += head_f.size + head_gap
     if sub:
         y += 36 - head_gap
         for line in sub:
-            draw_marked(draw, (x, y), line, sub_f, base=SOFT_WHITE)
+            draw_marked(draw, (line_x(line, sub_f), y), line, sub_f, base=SOFT_WHITE)
             y += sub_f.size + sub_gap
 
     # 하단 안내 문구(넘기기 유도, 원산지 표기 등)
     foot = slide.get("footer")
     if foot:
         ff = font("Medium", 28)
-        draw.text((x, H - 72), foot, font=ff, fill=(200, 208, 218))
+        draw.text((line_x(foot, ff), H - 72), foot, font=ff, fill=(200, 208, 218))
     if index < total:
         af = font("Bold", 34)
         arrow = "넘겨보기 →"
@@ -179,7 +210,7 @@ def main(spec_path):
     slides = spec["slides"]
     for i, slide in enumerate(slides, 1):
         out = out_dir / f"{i:02d}.png"
-        render_slide(slide, i, len(slides), base).save(out, optimize=True)
+        render_slide(slide, i, len(slides), base, spec).save(out, optimize=True)
         print(out)
 
 

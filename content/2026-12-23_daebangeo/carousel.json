@@ -1,5 +1,7 @@
 {
   "output_dir": "carousel",
+  "logo": "../brand/logo_horizontal_white.png",
+  "logo_large": "../brand/logo_stacked_white.png",
   "slides": [
     {
       "photo": "source/fish_hold_2.jpg",
@@ -39,12 +41,12 @@
     {
       "photo": "source/sashimi_plate.jpg",
       "blur": 6,
-      "dim": 0.35,
+      "dim": 0.5,
       "text_position": "center",
-      "kicker": "연안부두 어시장 50년",
-      "headline": "오늘의 대방어,\n{정현상회}에서",
+      "headline": "오늘의 대방어,\n{여기서} 만나요",
       "sub": "인어교주해적단에서 예약하면\n시간 맞춰 준비해 둘게요",
-      "footer": "원산지: 방어(일본산)"
+      "footer": "원산지: 방어(일본산)",
+      "big_logo": true
     }
   ]
 }

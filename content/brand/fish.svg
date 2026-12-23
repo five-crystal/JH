@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path class="line" stroke-width="4.5" d="M12 54 C 34 20, 104 18, 150 46 L 186 20 L 173 53 L 186 86 L 150 61 C 104 86, 34 84, 12 54 Z"/>
+  <path class="line" stroke-width="4" d="M50 33 C 59 45, 59 62, 50 74"/>
+  <path class="accent" stroke-width="4.5" d="M62 52 C 92 47, 120 48, 144 52"/>
+  <circle class="line" cx="31" cy="48" r="3.2" stroke-width="3.5"/>
+</svg>
