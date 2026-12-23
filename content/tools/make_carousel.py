@@ -17,10 +17,15 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H = 1080, 1350
 FONT_DIR = Path(__file__).parent / "fonts"
 
-NAVY = (12, 27, 46)
-YELLOW = (255, 204, 0)
+# 브랜드 색(A안: 먹색 · 한지색 · 낙관 빨강). JSON의 "theme"으로 바꿀 수 있다.
+THEME = {
+    "shade": (20, 18, 16),        # 사진 위 어둡게 덮는 색(먹색)
+    "highlight": (255, 214, 120),  # {강조} 글씨 색(한지에 비친 금빛)
+    "kicker_bg": (179, 38, 30),    # 작은 제목 띠(낙관 빨강)
+    "kicker_fg": (243, 237, 226),  # 작은 제목 글씨(한지색)
+}
 WHITE = (255, 255, 255)
-SOFT_WHITE = (232, 236, 242)
+SOFT_WHITE = (236, 232, 224)
 
 
 def font(weight, size):
@@ -46,7 +51,7 @@ def gradient(position, strength):
         t = max(0.0, 1 - d / span)
         a = int(255 * strength * (t ** 1.4))
         for x in range(W):
-            px[x, y] = (*NAVY, a)
+            px[x, y] = (*THEME["shade"], a)
     return layer
 
 
@@ -82,7 +87,7 @@ class Shadowed:
 def draw_marked(draw, xy, line, fnt, base=WHITE):
     x, y = xy
     for text, hot in parse_marked(line):
-        draw.text((x, y), text, font=fnt, fill=YELLOW if hot else base)
+        draw.text((x, y), text, font=fnt, fill=THEME["highlight"] if hot else base)
         x += draw.textlength(text, font=fnt)
 
 
@@ -107,13 +112,13 @@ def render_slide(slide, index, total, base_dir, spec_opts):
         if slide.get("blur"):
             canvas = canvas.filter(ImageFilter.GaussianBlur(slide["blur"]))
     else:
-        canvas = Image.new("RGB", (W, H), NAVY)
+        canvas = Image.new("RGB", (W, H), THEME["shade"])
     canvas = canvas.convert("RGBA")
 
     pos = slide.get("text_position", "bottom")
     canvas = Image.alpha_composite(canvas, gradient(pos, slide.get("shade", 0.92)))
     if slide.get("dim"):
-        canvas = Image.alpha_composite(canvas, Image.new("RGBA", (W, H), (*NAVY, int(255 * slide["dim"]))))
+        canvas = Image.alpha_composite(canvas, Image.new("RGBA", (W, H), (*THEME["shade"], int(255 * slide["dim"]))))
     plain = ImageDraw.Draw(canvas)
     text_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shadow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -123,19 +128,19 @@ def render_slide(slide, index, total, base_dir, spec_opts):
     logo_path = spec_opts.get("logo")
     if logo_path and not slide.get("big_logo"):
         logo = Image.open(base_dir / logo_path).convert("RGBA")
-        lw = 340
+        lw = spec_opts.get("logo_width", 330)
         logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
         paste_with_shadow(canvas, logo, (48, 48))
     elif not logo_path:
         tag_font = font("Bold", 30)
         tag = "정현상회 · 연안부두 어시장 50년"
         tw = plain.textlength(tag, font=tag_font)
-        plain.rounded_rectangle((56, 56, 56 + tw + 44, 56 + 58), radius=29, fill=YELLOW)
-        plain.text((78, 68), tag, font=tag_font, fill=NAVY)
+        plain.rounded_rectangle((56, 56, 56 + tw + 44, 56 + 58), radius=29, fill=THEME["kicker_bg"])
+        plain.text((78, 68), tag, font=tag_font, fill=THEME["kicker_fg"])
     page = f"{index}/{total}"
     pf = font("Bold", 28)
     pw = plain.textlength(page, font=pf)
-    plain.rounded_rectangle((W - 56 - pw - 36, 56, W - 56, 114), radius=29, fill=(*NAVY, 255))
+    plain.rounded_rectangle((W - 56 - pw - 36, 56, W - 56, 114), radius=29, fill=(*THEME["shade"], 255))
     plain.text((W - 56 - pw - 18, 70), page, font=pf, fill=WHITE)
 
     kicker_f = font("Bold", 38)
@@ -152,23 +157,23 @@ def render_slide(slide, index, total, base_dir, spec_opts):
         + (36 + text_block_height(sub, sub_f, sub_gap) if sub else 0)
     )
     x = 64
-    y = (H - 110 - block) if pos == "bottom" else 190
+    y = (H - 110 - block) if pos == "bottom" else 250
     if pos == "center":
         if slide.get("big_logo") and spec_opts.get("logo_large"):
             lg = Image.open(base_dir / spec_opts["logo_large"])
-            block += round(lg.height * 560 / lg.width) + 70
+            block += round(lg.height * spec_opts.get("logo_large_width", 620) / lg.width) + 70
         y = (H - block) // 2
 
     if slide.get("big_logo") and spec_opts.get("logo_large"):
         big = Image.open(base_dir / spec_opts["logo_large"]).convert("RGBA")
-        bw = 560
+        bw = spec_opts.get("logo_large_width", 620)
         big = big.resize((bw, round(big.height * bw / big.width)), Image.LANCZOS)
         paste_with_shadow(canvas, big, ((W - bw) // 2, y))
         y += big.height + 70
     if kicker:
         kw = plain.textlength(kicker, font=kicker_f)
-        plain.rounded_rectangle((x - 4, y - 10, x + kw + 28, y + kicker_f.size + 12), radius=10, fill=(*NAVY, 255))
-        draw.text((x + 12, y - 2), kicker, font=kicker_f, fill=YELLOW)
+        plain.rounded_rectangle((x - 4, y - 10, x + kw + 28, y + kicker_f.size + 12), radius=10, fill=(*THEME["kicker_bg"], 255))
+        draw.text((x + 12, y - 2), kicker, font=kicker_f, fill=THEME["kicker_fg"])
         y += kicker_f.size + 28
     centered = bool(slide.get("big_logo"))
 
@@ -207,6 +212,8 @@ def main(spec_path):
     base = spec_path.parent
     out_dir = base / spec.get("output_dir", "carousel")
     out_dir.mkdir(parents=True, exist_ok=True)
+    for k, v in spec.get("theme", {}).items():
+        THEME[k] = tuple(v)
     slides = spec["slides"]
     for i, slide in enumerate(slides, 1):
         out = out_dir / f"{i:02d}.png"
