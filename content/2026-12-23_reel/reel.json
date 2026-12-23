@@ -1,0 +1,152 @@
+{
+  "source_dir": "source",
+  "caption_y": 1240,
+  "segments": [
+    {
+      "src": "v6_eating.mp4",
+      "start": 48.6,
+      "dur": 3.0,
+      "crop_x": 0.5,
+      "volume": 0,
+      "caption": "연안부두에서 떠 온 대방어\n{이 두께 실화?}"
+    },
+    {
+      "src": "v1_walk_exit5.mp4",
+      "start": 0.0,
+      "dur": 8.0,
+      "speed": 2.0,
+      "volume": 0.7,
+      "blur": {
+        "keep": []
+      },
+      "caption": "연안부두 종합어시장\n{5번 출구}로 들어가면"
+    },
+    {
+      "src": "v_kakao_counter.mp4",
+      "start": 0.0,
+      "dur": 2.0,
+      "volume": 0.8,
+      "blur": {
+        "keep": [
+          [
+            0.45,
+            0.85,
+            0.15,
+            0.55
+          ]
+        ]
+      },
+      "caption": "50년 된 {정현상회}"
+    },
+    {
+      "src": "v_kakao_counter.mp4",
+      "start": 5.0,
+      "dur": 3.0,
+      "volume": 0.8,
+      "blur": {
+        "keep": [
+          [
+            0.5,
+            1.0,
+            0.0,
+            0.4
+          ]
+        ]
+      },
+      "caption": "사장님이 그 자리에서\n{바로 떠 주세요}"
+    },
+    {
+      "src": "v3_trimming.mp4",
+      "start": 0.4,
+      "dur": 2.6,
+      "crop_x": 0.4,
+      "volume": 0.8,
+      "caption": "손질도 {꼼꼼하게}"
+    },
+    {
+      "src": "v4_packing.mp4",
+      "start": 0.5,
+      "dur": 3.0,
+      "crop_x": 0.5,
+      "volume": 0.8,
+      "blur": {
+        "keep": [
+          [
+            0.3,
+            1.0,
+            0.0,
+            0.7
+          ]
+        ]
+      },
+      "caption": "포장까지 {깔끔하게}"
+    },
+    {
+      "src": "v5_unboxing.mp4",
+      "start": 0.0,
+      "dur": 3.5,
+      "volume": 0,
+      "caption": "집에 와서 펼치니까…\n{방어+광어 모둠회}"
+    },
+    {
+      "src": "v6_eating.mp4",
+      "start": 19.4,
+      "dur": 2.6,
+      "crop_x": 0.38,
+      "volume": 0,
+      "caption": "기름 오른 {방어 한 점}"
+    },
+    {
+      "src": "v6_eating.mp4",
+      "start": 25.6,
+      "dur": 2.8,
+      "crop_x": 0.5,
+      "volume": 0,
+      "caption": "광어는 애기들 구워 주려고\n추가했는데"
+    },
+    {
+      "src": "v6_eating.mp4",
+      "start": 57.6,
+      "dur": 3.0,
+      "crop_x": 0.42,
+      "volume": 0,
+      "caption": "회로 먹어도 너무 맛있어요\n{지느러미가 최고!}"
+    },
+    {
+      "src": "v6_eating.mp4",
+      "start": 33.0,
+      "dur": 2.5,
+      "crop_x": 0.45,
+      "volume": 0,
+      "caption": "방어는… {말해 뭐해요} ㅋㅋ"
+    }
+  ],
+  "end_card": {
+    "dur": 3.0,
+    "bg_src": "source/v5_unboxing.mp4",
+    "bg_time": 1.0,
+    "logo": "../brand/logo_stacked_white.png",
+    "lines": [
+      [
+        "연안부두 종합어시장 5번 출구",
+        44,
+        [
+          243,
+          237,
+          226
+        ],
+        "Bold"
+      ],
+      [
+        "전화·문자 예약 010-7433-1146",
+        50,
+        [
+          255,
+          214,
+          120
+        ],
+        "Black"
+      ]
+    ]
+  }
+}
