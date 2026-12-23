@@ -122,6 +122,7 @@ def blur_faces(path, rule, out):
     keep = rule.get("keep", [])
     track = rule.get("track")  # [[t, cx, cy], ...] 이 경로 근처의 얼굴만 가림(특정 인물만 모자이크)
     memory = []  # 최근에 찾은 얼굴(놓친 프레임에서도 잠시 유지)
+    hold = rule.get("hold", 8)  # 얼굴을 놓쳤을 때 모자이크를 유지할 프레임 수
     i = 0
     found_total = 0
     while True:
@@ -147,9 +148,9 @@ def blur_faces(path, rule, out):
                     boxes.append((x, y, w, h))
         if boxes:
             found_total += len(boxes)
-            memory = [(b, i) for b in boxes] + [(b, j) for b, j in memory if i - j <= 8]
+            memory = [(b, i) for b in boxes] + [(b, j) for b, j in memory if i - j <= hold]
         else:
-            memory = [(b, j) for b, j in memory if i - j <= 8]
+            memory = [(b, j) for b, j in memory if i - j <= hold]
         for (x, y, w, h), _ in memory:
             pad = 0.35
             pixelate(frame, int(x - w * pad), int(y - h * pad), int(x + w * (1 + pad)), int(y + h * (1 + pad)))
