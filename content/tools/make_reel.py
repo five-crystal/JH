@@ -98,15 +98,29 @@ def pixelate(frame, x0, y0, x1, y1, block=18):
     frame[y0:y1, x0:x1] = cv2.resize(small, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
 
 
+def track_pos(track, t):
+    if t < track[0][0] - 0.3 or t > track[-1][0] + 0.3:
+        return None, None
+    if t <= track[0][0]:
+        return track[0][1], track[0][2]
+    for (t0, x0, y0), (t1, x1, y1) in zip(track, track[1:]):
+        if t0 <= t <= t1:
+            a = (t - t0) / (t1 - t0)
+            return x0 + (x1 - x0) * a, y0 + (y1 - y0) * a
+    return track[-1][1], track[-1][2]
+
+
 def blur_faces(path, rule, out):
     """rule: {"keep": [[x0,x1,y0,y1], ...]  화면 비율 영역 안에 얼굴 중심이 있으면 모자이크 안 함(사장님),
               "manual": [{"t0":..,"t1":..,"box":[x0,y0,x1,y1]}]  자동 인식이 놓치는 얼굴을 직접 가림,
+              "track": [[t, cx, cy], ...] 지정하면 이 경로 근처 얼굴만 가림,
               "score": 인식 기준(기본 0.6)}"""
     cap = cv2.VideoCapture(str(path))
     det = cv2.FaceDetectorYN.create(str(YUNET), "", (W, H), rule.get("score", 0.6), 0.3, 5000)
     tmp = out.with_suffix(".noaudio.mp4")
     wr = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"mp4v"), FPS, (W, H))
     keep = rule.get("keep", [])
+    track = rule.get("track")  # [[t, cx, cy], ...] 이 경로 근처의 얼굴만 가림(특정 인물만 모자이크)
     memory = []  # 최근에 찾은 얼굴(놓친 프레임에서도 잠시 유지)
     i = 0
     found_total = 0
@@ -126,6 +140,10 @@ def blur_faces(path, rule, out):
                     cx, cy = (x + w / 2) / W, (y + h / 2) / H
                     if any(k[0] <= cx <= k[1] and k[2] <= cy <= k[3] for k in keep):
                         continue
+                    if track:
+                        tx, ty = track_pos(track, t)
+                        if tx is None or abs(cx - tx) > 0.08 or abs(cy - ty) > 0.08:
+                            continue
                     boxes.append((x, y, w, h))
         if boxes:
             found_total += len(boxes)
