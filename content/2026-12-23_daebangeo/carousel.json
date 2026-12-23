@@ -31,12 +31,14 @@
       "sub": "기름이 고르게 올라\n씹을수록 고소하고 녹진해요"
     },
     {
-      "photo": "source/bleeding_frame.jpg",
-      "focus_y": 0.36,
+      "photo": "source/bleeding_1.4s.jpg",
       "text_position": "bottom",
-      "kicker": "이유 셋 · 손질",
-      "headline": "들어오자마자\n{피 빼고, 신경 처리}",
-      "sub": "와이어로 신경까지 처리해 두면\n탄력과 신선함이 오래가요"
+      "kicker": "이유 셋 · 전처리",
+      "headline": "피 빼고, 신경까지\n{확실한 전처리}",
+      "sub": "그래서 더 신선하고\n더 탄력 있게 즐길 수 있어요",
+      "zoom": 1.15,
+      "focus_x": 0.42,
+      "focus_y": 0.3
     },
     {
       "photo": "source/sashimi_plate.jpg",
