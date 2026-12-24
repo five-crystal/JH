@@ -3,41 +3,32 @@
   "footer": "연안부두 종합어시장 5번 출구 · 정현상회",
   "slides": [
     {
-      "layout": "cover",
+      "layout": "cover_text",
       "side": "연안부두 종합어시장",
       "title": "찾아오는 길",
-      "label": "5번 출구",
-      "headline": "5번 출구로\n들어오면 {정면}",
-      "sub": "간판이 바로 보여요",
-      "photo": "source/entrance_exit5.jpg",
-      "focus_x": 0.45,
-      "focus_y": 0.36
+      "side2": "{5번 출구}로 오세요",
+      "stamp": "5번\n출구"
     },
     {
-      "step": 1,
-      "kicker": "5번 출구로 들어오면",
-      "headline": "정면에 보이는\n{정현상회} 간판",
-      "sub": "출구에서 몇 걸음이면 도착이에요",
-      "photo": "source/shop_sign.jpg",
-      "focus_y": 0.2,
-      "label": "여기예요!"
-    },
-    {
-      "step": 2,
-      "kicker": "수조 앞에서",
-      "headline": "오늘 들어온 생선,\n{직접 보고} 고르세요",
-      "sub": "고르시면 그 자리에서 바로 떠 드려요",
-      "photo": "source/shop_tank.jpg",
+      "raw": "source/entrance_exit5.jpg",
       "focus_y": 0.42
+    },
+    {
+      "raw": "source/shop_sign.jpg",
+      "focus_y": 0.3
+    },
+    {
+      "raw": "source/shop_tank.jpg",
+      "focus_y": 0.45
     },
     {
       "layout": "text",
       "kicker": "오시기 전에",
       "headline": "이것만\n{알아 두세요}",
       "list": [
+        "5번 출구로 들어오면 {정면}이에요",
         "주말 낮에는 {주차가 붐벼요}",
-        "평일·이른 시간이 {여유로워요}",
-        "예약하면 {기다리지 않아요}"
+        "평일·이른 시간이 {여유로워요}"
       ],
       "phone": "010-7433-1146"
     }

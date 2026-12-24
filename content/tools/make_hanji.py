@@ -177,8 +177,47 @@ def bottom_line(d, text, page, total):
         d.text((R - nf.getlength("넘겨보기 →"), y + 2), "넘겨보기 →", font=nf, fill=SEAL)
 
 
+def stamp(canvas, cx, cy, text, size=130):
+    """낙관처럼 찍은 빨간 도장 글씨."""
+    st = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(st)
+    d.rectangle((0, 0, size - 1, size - 1), fill=SEAL)
+    d.rectangle((7, 7, size - 8, size - 8), outline=PAPER, width=3)
+    lines = text.split("\n")
+    f = song(int(size * 0.3))
+    y = (size - len(lines) * f.size * 1.1) / 2
+    for line in lines:
+        d.text(((size - f.getlength(line)) / 2, y), line, font=f, fill=PAPER)
+        y += f.size * 1.1
+    st = st.rotate(-5, resample=Image.BICUBIC, expand=True)
+    canvas.alpha_composite(st, (int(cx - st.width / 2), int(cy - st.height / 2)))
+
+
 def render(s, page, total, foot):
+    if s.get("raw"):  # 꾸밈 없는 원본 사진(4:5로 자르기만)
+        return cover(Image.open(s["raw"]).convert("RGB"), W, H, s.get("focus_x", .5),
+                     s.get("focus_y", .5)).convert("RGBA")
     canvas, d = base(page * 13)
+
+    if s.get("layout") == "cover_text":
+        top, bot = FRAME[1] + 70, FRAME[3] - 70
+        c1, c2 = FRAME[0] + 290, FRAME[2] - 290
+        for x in (c1, c2):
+            d.line((x, top, x, bot), fill=LINE, width=2)
+            d.line((x + 8, top, x + 8, bot), fill=LINE, width=1)
+        n = len(plain(s["title"]).replace(" ", ""))
+        size = min(230, int((bot - top - 60) / (n * 1.04)))
+        h = n * int(size * 1.04)
+        vertical(d, (c1 + c2) / 2 + 4, top + (bot - top - h) / 2, s["title"], song(size), gap=1.04)
+        lx, rx = (FRAME[0] + c1) / 2 + 4, (c2 + FRAME[2]) / 2 + 4
+        vertical(d, lx, top + 60, s["side"], song(58))
+        logo(canvas, lx, bot - 120, 190)
+        vertical(d, rx, top + 60, s["side2"], song(58))
+        stamp(canvas, rx, bot - 110, s["stamp"])
+        pf = pret("SemiBold", 26)
+        t = f"{page} / {total}"
+        d.text((FRAME[2] - 76 - pf.getlength(t), FRAME[1] + 22), t, font=pf, fill=SOFT)
+        return canvas
     tilt = s.get("tilt", -1.5 if page % 2 else 1.2)
 
     if s.get("layout") == "cover":
@@ -230,6 +269,14 @@ def render(s, page, total, foot):
 
     if layout == "text":
         y += 30
+        if s.get("phone_box"):
+            d.rectangle((L, y, R, y + 170), fill=INK)
+            d.rectangle((L + 8, y + 8, R - 8, y + 162), outline=(196, 168, 128), width=2)
+            d.text((L + 40, y + 28), "전화 · 문자 예약", font=pret("SemiBold", 30), fill=(214, 192, 158))
+            d.text((L + 36, y + 62), s["phone_box"], font=pret("Black", 88), fill=LIGHT)
+            y += 220
+            if s.get("note"):
+                y = rich(d, L, y, s["note"], pret("SemiBold", 40), gap=1.5)
         if s.get("chips"):
             fc, cx = pret("Bold", 38), L
             for chip in s["chips"]:

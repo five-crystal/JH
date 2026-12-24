@@ -3,25 +3,19 @@
   "footer": "연안부두 종합어시장 5번 출구 · 정현상회",
   "slides": [
     {
-      "layout": "cover",
+      "layout": "cover_text",
       "side": "기다리지 말고 오세요",
       "title": "예약 방법",
-      "label": "전화·문자",
-      "headline": "전화나 문자\n{한 통이면} 끝",
-      "sub": "010-7433-1146",
-      "photo": "source/sashimi_plate.jpg",
-      "focus_x": 0.5,
-      "focus_y": 0.5
+      "side2": "전화 {한 통}이면 끝",
+      "stamp": "전화\n문자"
     },
     {
-      "layout": "phone",
+      "layout": "text",
       "step": 1,
       "kicker": "전화나 문자로",
-      "headline": "편하게 {연락} 주세요",
-      "sub": "통화가 어려우면 문자 남겨 주세요",
-      "phone": "010-7433-1146",
-      "photo": "source/owner_counter.jpg",
-      "focus_y": 0.45
+      "headline": "편하게\n{연락} 주세요",
+      "phone_box": "010-7433-1146",
+      "note": "통화가 어려우면 문자 남겨 주세요\n예약 시간에 맞춰 {준비해 둘게요}"
     },
     {
       "layout": "text",
@@ -36,11 +30,10 @@
       "bubble": "안녕하세요, 예약할게요!\n12월 26일(토) 오후 3시\n대방어 + 광어 모둠\n4명이 먹을 거예요"
     },
     {
-      "step": 3,
-      "kicker": "시간 맞춰 오시면",
-      "headline": "예약 시간에 맞춰\n{준비해 둘게요}",
-      "sub": "기다리지 않고 바로 받아 가세요",
-      "photo": "source/fish_hold_1.jpg",
+      "raw": "source/sashimi_plate.jpg"
+    },
+    {
+      "raw": "source/fish_hold_1.jpg",
       "focus_y": 0.4
     }
   ]
