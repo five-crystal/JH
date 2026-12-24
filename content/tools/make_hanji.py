@@ -277,6 +277,12 @@ def render(s, page, total, foot):
             y += 220
             if s.get("note"):
                 y = rich(d, L, y, s["note"], pret("SemiBold", 40), gap=1.5)
+        if s.get("search"):  # 앱 검색창 모양
+            d.rounded_rectangle((L, y, R, y + 110), radius=55, fill=LIGHT, outline=LINE, width=3)
+            d.ellipse((L + 44, y + 30, L + 84, y + 70), outline=INK, width=6)
+            d.line((L + 78, y + 64, L + 96, y + 82), fill=INK, width=7)
+            d.text((L + 124, y + 24), s["search"], font=pret("Bold", 52), fill=INK)
+            y += 160
         if s.get("chips"):
             fc, cx = pret("Bold", 38), L
             for chip in s["chips"]:
@@ -300,7 +306,7 @@ def render(s, page, total, foot):
             rich(d, bx + 48, y + 34, s["bubble"], fb, gap=1.5)
             y += bh + 70
         if s.get("list"):
-            fl = pret("SemiBold", 48)
+            fl = pret("SemiBold", s.get("list_size", 48))
             for i, item in enumerate(s["list"], 1):
                 seal(target, L - 4, y - 4, i, size=70)
                 rich(d, L + 104, y + 4, item, fl)
@@ -310,7 +316,7 @@ def render(s, page, total, foot):
                 y += 22
         if s.get("phone"):
             y += 16
-            d.text((L, y), "궁금하면 편하게 전화 주세요", font=pret("Medium", 34), fill=SOFT)
+            d.text((L, y), s.get("phone_label", "궁금하면 편하게 전화 주세요"), font=pret("Medium", 34), fill=SOFT)
             d.text((L, y + 50), s["phone"], font=pret("Black", 94), fill=INK)
             y += 50 + 110
         canvas.alpha_composite(layer, (0, max(0, (bot - top - (y - top)) // 2)))
