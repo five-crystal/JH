@@ -282,7 +282,7 @@ def render(s, page, total, foot):
             d.ellipse((L + 44, y + 30, L + 84, y + 70), outline=INK, width=6)
             d.line((L + 78, y + 64, L + 96, y + 82), fill=INK, width=7)
             d.text((L + 124, y + 24), s["search"], font=pret("Bold", 52), fill=INK)
-            y += 160
+            y += 140
         if s.get("chips"):
             fc, cx = pret("Bold", 38), L
             for chip in s["chips"]:
@@ -310,10 +310,15 @@ def render(s, page, total, foot):
             for i, item in enumerate(s["list"], 1):
                 seal(target, L - 4, y - 4, i, size=70)
                 rich(d, L + 104, y + 4, item, fl)
-                y += 104
+                y += s.get("list_gap", 104)
                 for x in range(L, R, 18):  # 점선 구분
                     d.line((x, y - 14, x + 8, y - 14), fill=(190, 168, 140), width=2)
                 y += 22
+        if s.get("tip"):  # 목록 아래 작은 덧붙임 한 줄
+            ft = pret("Bold", 34)
+            d.text((L, y + 4), "TIP", font=ft, fill=SEAL)
+            rich(d, L + ft.getlength("TIP") + 18, y + 4, s["tip"], pret("Medium", 34), color=SOFT)
+            y += 70
         if s.get("phone"):
             y += 16
             d.text((L, y), s.get("phone_label", "궁금하면 편하게 전화 주세요"), font=pret("Medium", 34), fill=SOFT)
