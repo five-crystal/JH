@@ -3,11 +3,12 @@
   "footer": "연안부두 종합어시장 5번 출구 · 정현상회",
   "slides": [
     {
-      "layout": "split",
-      "kicker": "정현상회 안내",
-      "title": "예약\n방법",
-      "headline": "기다리지 말고\n{예약하고}\n오세요",
-      "sub": "전화나 문자\n한 통이면 끝이에요",
+      "layout": "cover",
+      "side": "기다리지 말고 오세요",
+      "title": "예약 방법",
+      "label": "전화·문자",
+      "headline": "전화나 문자\n{한 통이면} 끝",
+      "sub": "010-7433-1146",
       "photo": "source/sashimi_plate.jpg",
       "focus_x": 0.5,
       "focus_y": 0.5
@@ -26,7 +27,7 @@
       "layout": "text",
       "step": 2,
       "kicker": "문자는 이렇게",
-      "headline": "{세 가지만} 알려 주세요",
+      "headline": "{세 가지만}\n알려 주세요",
       "chips": [
         "① 날짜·시간",
         "② 원하는 회",

@@ -3,14 +3,15 @@
   "footer": "연안부두 종합어시장 5번 출구 · 정현상회",
   "slides": [
     {
-      "layout": "split",
-      "kicker": "정현상회 안내",
-      "title": "찾아오는\n길",
-      "headline": "연안부두\n종합어시장\n{5번 출구}",
-      "sub": "출구로 들어오면\n정면에 간판이\n바로 보여요",
+      "layout": "cover",
+      "side": "연안부두 종합어시장",
+      "title": "찾아오는 길",
+      "label": "5번 출구",
+      "headline": "5번 출구로\n들어오면 {정면}",
+      "sub": "간판이 바로 보여요",
       "photo": "source/entrance_exit5.jpg",
-      "focus_x": 0.42,
-      "focus_y": 0.33
+      "focus_x": 0.45,
+      "focus_y": 0.36
     },
     {
       "step": 1,
@@ -18,7 +19,8 @@
       "headline": "정면에 보이는\n{정현상회} 간판",
       "sub": "출구에서 몇 걸음이면 도착이에요",
       "photo": "source/shop_sign.jpg",
-      "focus_y": 0.22
+      "focus_y": 0.2,
+      "label": "여기예요!"
     },
     {
       "step": 2,
