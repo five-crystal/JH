@@ -1,0 +1,43 @@
+{
+  "output_dir": "directions",
+  "logo": "../brand/logo_horizontal_white.png",
+  "logo_large": "../brand/logo_stacked_white.png",
+  "slides": [
+    {
+      "photo": "source/entrance_exit5.jpg",
+      "focus_y": 0.4,
+      "text_position": "top",
+      "kicker": "찾아오는 길",
+      "headline": "연안부두 종합어시장\n{5번 출구}로 오세요",
+      "sub": "정현상회까지 한 번에 알려 드릴게요",
+      "text_y": 430,
+      "shade": 0.55
+    },
+    {
+      "photo": "source/shop_sign.jpg",
+      "focus_y": 0.3,
+      "text_position": "bottom",
+      "kicker": "1 · 5번 출구로 들어오면",
+      "headline": "정면에 보이는\n{정현상회} 간판",
+      "sub": "출구에서 몇 걸음이면 도착이에요"
+    },
+    {
+      "photo": "source/shop_tank.jpg",
+      "focus_y": 0.36,
+      "text_position": "bottom",
+      "kicker": "2 · 수조 앞에서",
+      "headline": "오늘 들어온 생선\n{직접 보고 고르세요}",
+      "sub": "고르시면 그 자리에서 바로 떠 드려요"
+    },
+    {
+      "photo": "source/sashimi_plate.jpg",
+      "blur": 6,
+      "dim": 0.45,
+      "text_position": "center",
+      "kicker": "방문 팁",
+      "headline": "주말 낮에는\n{주차가 붐벼요}",
+      "sub": "평일이나 이른 시간이 여유로워요\n길이 헷갈리면 전화 주세요\n{010-7433-1146}",
+      "footer": "연안부두 종합어시장 5번 출구 · 정현상회"
+    }
+  ]
+}

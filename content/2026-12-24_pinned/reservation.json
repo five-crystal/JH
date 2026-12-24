@@ -1,0 +1,42 @@
+{
+  "output_dir": "reservation",
+  "logo": "../brand/logo_horizontal_white.png",
+  "logo_large": "../brand/logo_stacked_white.png",
+  "slides": [
+    {
+      "photo": "source/sashimi_plate.jpg",
+      "focus_y": 0.5,
+      "text_position": "bottom",
+      "kicker": "예약 방법",
+      "headline": "기다리지 말고\n{예약하고 오세요}",
+      "sub": "전화나 문자 한 통이면 끝이에요"
+    },
+    {
+      "photo": "source/owner_counter.jpg",
+      "focus_y": 0.42,
+      "text_position": "bottom",
+      "kicker": "1 · 전화나 문자로",
+      "headline": "{010-7433-1146}",
+      "headline_size": 104,
+      "sub": "통화가 어려우면 문자 남겨 주세요"
+    },
+    {
+      "photo": "source/sashimi_plate.jpg",
+      "blur": 6,
+      "dim": 0.45,
+      "text_position": "center",
+      "kicker": "2 · 문자는 이렇게",
+      "headline": "이 세 가지만\n{알려 주세요}",
+      "sub": "① 오실 날짜와 시간\n② 원하는 회 (예: 대방어, 광어)\n③ 인원 또는 예산"
+    },
+    {
+      "photo": "source/fish_hold_1.jpg",
+      "focus_y": 0.45,
+      "text_position": "bottom",
+      "kicker": "3 · 시간 맞춰 오시면",
+      "headline": "예약 시간에 맞춰\n{준비해 둘게요}",
+      "sub": "기다리지 않고 바로 받아 가세요",
+      "footer": "연안부두 종합어시장 5번 출구 · 정현상회"
+    }
+  ]
+}

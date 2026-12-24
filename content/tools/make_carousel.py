@@ -158,7 +158,9 @@ def render_slide(slide, index, total, base_dir, spec_opts):
     )
     x = 64
     y = (H - 110 - block) if pos == "bottom" else 250
-    if pos == "center":
+    if slide.get("text_y") is not None:  # 사진 속 빈 공간에 글자를 직접 배치
+        y = slide["text_y"]
+    elif pos == "center":
         if slide.get("big_logo") and spec_opts.get("logo_large"):
             lg = Image.open(base_dir / spec_opts["logo_large"])
             block += round(lg.height * spec_opts.get("logo_large_width", 620) / lg.width) + 70
