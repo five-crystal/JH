@@ -193,6 +193,75 @@ def stamp(canvas, cx, cy, text, size=130):
     canvas.alpha_composite(st, (int(cx - st.width / 2), int(cy - st.height / 2)))
 
 
+def dashed(d, pts, color, width, dash=26, gap=16):
+    """꺾인 선을 점선으로 그린다."""
+    import math
+    on, left = True, dash
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        pos = 0
+        while pos < seg:
+            step = min(left, seg - pos)
+            if on:
+                t0, t1 = pos / seg, (pos + step) / seg
+                d.line((x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0,
+                        x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1), fill=color, width=width)
+            pos += step
+            left -= step
+            if left <= 0:
+                on = not on
+                left = dash if on else gap
+
+
+def draw_map(canvas, d, m, ox, oy, w, h):
+    """손으로 그린 듯한 약도. JSON 좌표는 지도 상자 안의 0~1 비율."""
+    X = lambda v: ox + v * w
+    Y = lambda v: oy + v * h
+    road = (228, 216, 194)
+    d.rectangle((X(0), Y(0), X(1), Y(1)), fill=(236, 226, 205))
+    for r in m["roads"]:
+        x0, y0, x1, y1 = r
+        d.rectangle((X(x0), Y(y0), X(x1), Y(y1)), fill=road)
+        horiz = (x1 - x0) > (y1 - y0)
+        if horiz:
+            d.line((X(x0), Y(y0), X(x1), Y(y0)), fill=(190, 168, 136), width=2)
+            d.line((X(x0), Y(y1), X(x1), Y(y1)), fill=(190, 168, 136), width=2)
+        else:
+            d.line((X(x0), Y(y0), X(x0), Y(y1)), fill=(190, 168, 136), width=2)
+            d.line((X(x1), Y(y0), X(x1), Y(y1)), fill=(190, 168, 136), width=2)
+    for b in m["blocks"]:
+        x0, y0, x1, y1 = b["box"]
+        main = b.get("main")
+        d.rectangle((X(x0), Y(y0), X(x1), Y(y1)), fill=(222, 204, 172) if main else (232, 221, 199),
+                    outline=LINE, width=4 if main else 2)
+        f = song(b.get("size", 34))
+        lines = b["label"].split("\n")
+        ty = (Y(y0) + Y(y1)) / 2 - len(lines) * f.size * 0.62
+        for line in lines:
+            d.text(((X(x0) + X(x1)) / 2 - f.getlength(line) / 2, ty), line, font=f,
+                   fill=INK if main or b.get("dark") else SOFT)
+            ty += f.size * 1.25
+    pts = [(X(a), Y(b)) for a, b in m["route"]]
+    dashed(d, pts, SEAL, 9)
+    (ax, ay), (bx, by) = pts[-2], pts[-1]
+    import math
+    ang = math.atan2(by - ay, bx - ax)
+    tip = (bx + 14 * math.cos(ang), by + 14 * math.sin(ang))
+    l = (bx - 26 * math.cos(ang - 0.5), by - 26 * math.sin(ang - 0.5))
+    r = (bx - 26 * math.cos(ang + 0.5), by - 26 * math.sin(ang + 0.5))
+    d.polygon([tip, l, r], fill=SEAL)
+    px, py = X(m["parking"][0]), Y(m["parking"][1])
+    d.ellipse((px - 40, py - 40, px + 40, py + 40), fill=INK)
+    fp = pret("Black", 52)
+    d.text((px - fp.getlength("P") / 2, py - 32), "P", font=fp, fill=LIGHT)
+    ex, ey = X(m["exit"][0]), Y(m["exit"][1])
+    stamp(canvas, ex, ey, "5번\n출구", size=96)
+    for note in m.get("notes", []):
+        nx, ny = X(note["at"][0]), Y(note["at"][1])
+        rich(d, nx, ny, note["text"], pret(note.get("weight", "Bold"), note.get("size", 32)),
+             color=INK, gap=1.35)
+
+
 def render(s, page, total, foot):
     if s.get("raw"):  # 꾸밈 없는 원본 사진(4:5로 자르기만)
         return cover(Image.open(s["raw"]).convert("RGB"), W, H, s.get("focus_x", .5),
@@ -326,6 +395,8 @@ def render(s, page, total, foot):
             y += 50 + 110
         canvas.alpha_composite(layer, (0, max(0, (bot - top - (y - top)) // 2)))
         d = ImageDraw.Draw(canvas)
+    elif layout == "map":
+        draw_map(canvas, d, s["map"], L, y + 20, R - L, bot - y - 30)
     elif s.get("photo"):
         y += 20
         photo(canvas, s["photo"], (L + 10, y, R - L - 20, bot - y - 10), s.get("focus_x", .5),
