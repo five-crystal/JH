@@ -34,12 +34,10 @@ const designs = {
      ${word('#fff', 120)}
      <div style="margin-top:14px">${small('#C9D6EE', 22)}</div></div>`,
 
-  // 2. 생선 + 회칼: 생선 라인 아래에 길쭉한 회칼, 가로 배치
-  knife: () => `<div class="logo" style="padding:30px;display:flex;align-items:center;gap:30px">
-     <div style="width:330px">${svg(`<g transform="translate(0 -14)">${fishLine(NAVY)}</g>
-       <path stroke-width="6" d="M10 104 L 78 104"/>
-       <path fill="${NAVY}" stroke-width="5" d="M78 98 L 112 98 L 112 110 L 78 110 Z"/>
-       <path stroke="${RED}" stroke-width="4" d="M84 104 L 106 104"/>`, NAVY)}</div>
+  // 2. 생선 + 물결 + 이름 가로형 (가운데 줄은 빨강 포인트)
+  knife: () => `<div class="logo" style="padding:30px;display:flex;align-items:center;gap:40px">
+     <div style="width:330px">${svg(`${fishLine(NAVY, RED)}
+       <path d="M14 104 q 11 -8 22 0 t 22 0 t 22 0 t 22 0" stroke-width="6"/>`, NAVY, '0 26 120 86')}</div>
      <div style="display:flex;flex-direction:column;gap:22px">${word(NAVY, 150)}${small(NAVY, 26)}</div></div>`,
 
   // 3. 뛰어오르는 방어: 활처럼 휜 몸통 라인 + 물보라, 세로 배치
