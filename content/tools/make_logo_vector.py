@@ -1,0 +1,117 @@
+"""정현상회 확정 로고(원형 엠블럼 · 가로형)를 벡터 파일로 만든다.
+
+글씨는 모두 윤곽선(패스)으로 바꿔서 폰트가 없는 컴퓨터에서도 그대로 열린다.
+결과: content/brand/final/ 에 SVG, PDF, AI(PDF 호환), PNG
+
+사용법:
+    pip install fonttools
+    python3 content/tools/make_logo_vector.py
+"""
+
+import subprocess
+from pathlib import Path
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+TOOLS = Path(__file__).parent
+OUT = TOOLS.parent / "brand" / "final"
+OUT.mkdir(parents=True, exist_ok=True)
+FONT = TTFont(TOOLS / "fonts" / "BlackHanSans-Regular.ttf")
+GLYPHS = FONT.getGlyphSet()
+CMAP = FONT.getBestCmap()
+UPM = FONT["head"].unitsPerEm
+ASC, DESC = FONT["hhea"].ascent, -FONT["hhea"].descent
+
+NAVY, RED, WHITE, SUB_LIGHT = "#1E3A6E", "#C8372D", "#FFFFFF", "#C9D6EE"
+SUBTITLES = {"50y": "연안부두 어시장 50년", "exit5": "연안부두 어시장 5번 출구"}
+
+
+def text_width(text, size, spacing):
+    return sum(GLYPHS[CMAP[ord(c)]].width * size / UPM + spacing for c in text)
+
+
+def text_path(text, x, box_top, size, spacing, color, scale_y=1.0):
+    """글씨를 패스로. box_top은 CSS line-height:1 상자의 위쪽(브라우저 시안과 같은 위치)."""
+    s = size / UPM
+    baseline = box_top + (size - (ASC + DESC) * s) / 2 + ASC * s
+    center = box_top + size / 2
+    pen = SVGPathPen(GLYPHS)
+    for ch in text:
+        g = GLYPHS[CMAP[ord(ch)]]
+        # y를 뒤집고, 상자 가운데를 기준으로 세로로 늘린다
+        ty = center + (baseline - center) * scale_y
+        g.draw(TransformPen(pen, (s, 0, 0, -s * scale_y, x, ty)))
+        x += g.width * s + spacing
+    return f'<path fill="{color}" d="{pen.getCommands()}"/>'
+
+
+def fish(color, accent):
+    return f"""<g fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 60 C 30 36, 68 32, 90 52 L 108 38 L 103 60 L 108 82 L 90 68 C 68 88, 30 84, 14 60 Z"/>
+  <path d="M44 45 C 51 53, 51 67, 44 75"/>
+  <circle cx="30" cy="56" r="4.5" fill="{color}" stroke="none"/>
+  <path stroke="{accent}" d="M58 60 L 84 60"/></g>"""
+
+
+def wave(color):
+    return (f'<path fill="none" stroke="{color}" stroke-width="6" stroke-linecap="round" '
+            f'd="M14 104 q 11 -8 22 0 t 22 0 t 22 0 t 22 0"/>')
+
+
+def emblem(sub):
+    W = 560
+    word_size, small_size = 120, 22
+    # 브라우저 시안과 같은 세로 배치: 생선 250 · 이름 120 · 부제 22
+    top = (W - (250 - 10 + 6 + 120 + 6 + 14 + 22)) / 2
+    fish_y, word_y = top - 10, top - 10 + 250 + 6
+    small_y = word_y + 120 + 6 + 14
+    ww = text_width("정현상회", word_size, -word_size * 0.02)
+    sw = text_width(sub, small_size, small_size * 0.25) - small_size * 0.25
+    body = f"""<circle cx="280" cy="280" r="280" fill="{NAVY}"/>
+<g transform="translate({(W - 250) / 2} {fish_y}) scale({250 / 120})">
+  <g transform="rotate(-14 60 60)">{fish(WHITE, RED)}</g>{wave(WHITE)}</g>
+{text_path("정현상회", (W - ww) / 2, word_y, word_size, -word_size * 0.02, WHITE, 1.12)}
+{text_path(sub, (W - sw) / 2, small_y, small_size, small_size * 0.25, SUB_LIGHT)}"""
+    return W, W, body
+
+
+def horizontal(sub, color=NAVY, sub_color=NAVY):
+    pad, fish_w, gap = 30, 330, 40
+    k = fish_w / 120
+    fish_h = 86 * k
+    word_size, small_size = 150, 26
+    col_h = word_size + 22 + small_size
+    col_top = pad + (fish_h - col_h) / 2
+    ww = text_width("정현상회", word_size, -word_size * 0.02)
+    sw = text_width(sub, small_size, small_size * 0.25)
+    tx = pad + fish_w + gap
+    W, H = tx + max(ww, sw) + pad, fish_h + 2 * pad
+    body = f"""<g transform="translate({pad} {pad}) scale({k}) translate(0 -26)">
+  {fish(color, RED)}{wave(color)}</g>
+{text_path("정현상회", tx, col_top, word_size, -word_size * 0.02, color, 1.12)}
+{text_path(sub, tx, col_top + word_size + 22, small_size, small_size * 0.25, sub_color)}"""
+    return W, H, body
+
+
+def svg_doc(w, h, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.1f}" height="{h:.1f}" '
+            f'viewBox="0 0 {w:.1f} {h:.1f}">\n{body}\n</svg>\n')
+
+
+def main():
+    jobs = []
+    for key, sub in SUBTITLES.items():
+        jobs.append((f"jhs_emblem_{key}", *emblem(sub)))
+        jobs.append((f"jhs_horizontal_{key}", *horizontal(sub)))
+        jobs.append((f"jhs_horizontal_{key}_white", *horizontal(sub, WHITE, SUB_LIGHT)))
+    for name, w, h, body in jobs:
+        (OUT / f"{name}.svg").write_text(svg_doc(w, h, body))
+        print(OUT / f"{name}.svg")
+    # PDF · AI · PNG 변환(Playwright/Chromium)
+    subprocess.run(["node", str(TOOLS / "svg_to_pdf.js"), str(OUT)], check=True)
+
+
+if __name__ == "__main__":
+    main()
