@@ -25,6 +25,7 @@ UPM = FONT["head"].unitsPerEm
 ASC, DESC = FONT["hhea"].ascent, -FONT["hhea"].descent
 
 NAVY, RED, WHITE, SUB_LIGHT = "#1E3A6E", "#C8372D", "#FFFFFF", "#C9D6EE"
+PHONE = "010-7433-1146"
 SUBTITLES = {"50y": "연안부두 어시장 50년", "exit5": "연안부두 어시장 5번 출구"}
 
 
@@ -77,21 +78,27 @@ def emblem(sub):
     return W, W, body
 
 
-def horizontal(sub, color=NAVY, sub_color=NAVY):
+def horizontal(sub, color=NAVY, sub_color=NAVY, phone=None):
     pad, fish_w, gap = 30, 330, 40
     k = fish_w / 120
     fish_h = 86 * k
-    word_size, small_size = 150, 26
-    col_h = word_size + 22 + small_size
-    col_top = pad + (fish_h - col_h) / 2
+    word_size, small_size, phone_size = 150, 26, 40
+    col_h = word_size + 22 + small_size + (18 + phone_size if phone else 0)
+    content_h = max(fish_h, col_h)
+    fish_top = pad + (content_h - fish_h) / 2
+    col_top = pad + (content_h - col_h) / 2
     ww = text_width("정현상회", word_size, -word_size * 0.02)
     sw = text_width(sub, small_size, small_size * 0.25)
+    pw = text_width(phone, phone_size, phone_size * 0.04) if phone else 0
     tx = pad + fish_w + gap
-    W, H = tx + max(ww, sw) + pad, fish_h + 2 * pad
-    body = f"""<g transform="translate({pad} {pad}) scale({k}) translate(0 -26)">
+    W, H = tx + max(ww, sw, pw) + pad, content_h + 2 * pad
+    body = f"""<g transform="translate({pad} {fish_top}) scale({k}) translate(0 -26)">
   {fish(color, RED)}{wave(color)}</g>
 {text_path("정현상회", tx, col_top, word_size, -word_size * 0.02, color, 1.12)}
 {text_path(sub, tx, col_top + word_size + 22, small_size, small_size * 0.25, sub_color)}"""
+    if phone:
+        body += "\n" + text_path(phone, tx, col_top + word_size + 22 + small_size + 18,
+                                  phone_size, phone_size * 0.04, color)
     return W, H, body
 
 
@@ -106,6 +113,9 @@ def main():
         jobs.append((f"jhs_emblem_{key}", *emblem(sub)))
         jobs.append((f"jhs_horizontal_{key}", *horizontal(sub)))
         jobs.append((f"jhs_horizontal_{key}_white", *horizontal(sub, WHITE, SUB_LIGHT)))
+    # 전화번호를 넣은 가로형(확정안)
+    jobs.append(("jhs_horizontal_50y_tel", *horizontal(SUBTITLES["50y"], phone=PHONE)))
+    jobs.append(("jhs_horizontal_50y_tel_white", *horizontal(SUBTITLES["50y"], WHITE, SUB_LIGHT, phone=PHONE)))
     for name, w, h, body in jobs:
         (OUT / f"{name}.svg").write_text(svg_doc(w, h, body))
         print(OUT / f"{name}.svg")
