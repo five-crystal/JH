@@ -78,28 +78,42 @@ def emblem(sub):
     return W, W, body
 
 
+def justify(text, size, width):
+    """글자 사이 간격을 조절해 text 폭을 width에 맞춘다(마지막 글자 뒤 간격 제외)."""
+    return (width - text_width(text, size, 0)) / (len(text) - 1)
+
+
 def horizontal(sub, color=NAVY, sub_color=NAVY, phone=None):
     pad, fish_w, gap = 30, 330, 40
     k = fish_w / 120
     fish_h = 86 * k
-    word_size, small_size, phone_size = 150, 26, 40
-    col_h = word_size + 22 + small_size + (18 + phone_size if phone else 0)
+    word_size = 150
+    ww = text_width("정현상회", word_size, -word_size * 0.02) + word_size * 0.02
+    if phone:
+        # 전화번호 판: 부제와 번호를 이름 폭에 맞춰 양끝 정렬, 크기는 이름 > 번호 > 부제
+        small_size, phone_size, g1, g2 = 34, 52, 28, 14
+        col_h = word_size + g1 + small_size + g2 + phone_size
+    else:
+        small_size = 26
+        col_h = word_size + 22 + small_size
     content_h = max(fish_h, col_h)
     fish_top = pad + (content_h - fish_h) / 2
     col_top = pad + (content_h - col_h) / 2
-    ww = text_width("정현상회", word_size, -word_size * 0.02)
-    sw = text_width(sub, small_size, small_size * 0.25)
-    pw = text_width(phone, phone_size, phone_size * 0.04) if phone else 0
     tx = pad + fish_w + gap
-    W, H = tx + max(ww, sw, pw) + pad, content_h + 2 * pad
     body = f"""<g transform="translate({pad} {fish_top}) scale({k}) translate(0 -26)">
   {fish(color, RED)}{wave(color)}</g>
-{text_path("정현상회", tx, col_top, word_size, -word_size * 0.02, color, 1.12)}
-{text_path(sub, tx, col_top + word_size + 22, small_size, small_size * 0.25, sub_color)}"""
+{text_path("정현상회", tx, col_top, word_size, -word_size * 0.02, color, 1.12)}"""
     if phone:
-        body += "\n" + text_path(phone, tx, col_top + word_size + 22 + small_size + 18,
-                                  phone_size, phone_size * 0.04, color)
-    return W, H, body
+        y = col_top + word_size + g1
+        body += "\n" + text_path(sub, tx, y, small_size, justify(sub, small_size, ww), sub_color)
+        body += "\n" + text_path(phone, tx, y + small_size + g2, phone_size,
+                                  justify(phone, phone_size, ww), color)
+        W = tx + ww + pad
+    else:
+        sw = text_width(sub, small_size, small_size * 0.25)
+        body += "\n" + text_path(sub, tx, col_top + word_size + 22, small_size, small_size * 0.25, sub_color)
+        W = tx + max(ww, sw) + pad
+    return W, content_h + 2 * pad, body
 
 
 def svg_doc(w, h, body):
