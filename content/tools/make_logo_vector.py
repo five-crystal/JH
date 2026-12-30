@@ -24,7 +24,7 @@ CMAP = FONT.getBestCmap()
 UPM = FONT["head"].unitsPerEm
 ASC, DESC = FONT["hhea"].ascent, -FONT["hhea"].descent
 
-NAVY, RED, WHITE, SUB_LIGHT = "#1E3A6E", "#C8372D", "#FFFFFF", "#C9D6EE"
+MAIN, RED, WHITE, SUB_LIGHT = "#1D6B47", "#C8372D", "#FFFFFF", "#CFE6D8"  # 메인: 초록
 PHONE = "010-7433-1146"
 SUBTITLES = {"50y": "연안부두 어시장 50년", "exit5": "연안부두 어시장 5번 출구"}
 
@@ -70,7 +70,7 @@ def emblem(sub):
     small_y = word_y + 120 + 6 + 14
     ww = text_width("정현상회", word_size, -word_size * 0.02)
     sw = text_width(sub, small_size, small_size * 0.25) - small_size * 0.25
-    body = f"""<circle cx="280" cy="280" r="280" fill="{NAVY}"/>
+    body = f"""<circle cx="280" cy="280" r="280" fill="{MAIN}"/>
 <g transform="translate({(W - 250) / 2} {fish_y}) scale({250 / 120})">
   <g transform="rotate(-14 60 60)">{fish(WHITE, RED)}</g>{wave(WHITE)}</g>
 {text_path("정현상회", (W - ww) / 2, word_y, word_size, -word_size * 0.02, WHITE, 1.12)}
@@ -83,7 +83,7 @@ def justify(text, size, width):
     return (width - text_width(text, size, 0)) / (len(text) - 1)
 
 
-def horizontal(sub, color=NAVY, sub_color=NAVY, phone=None):
+def horizontal(sub, color=MAIN, sub_color=MAIN, phone=None):
     pad, fish_w, gap = 30, 330, 40
     k = fish_w / 120
     fish_h = 86 * k
@@ -99,8 +99,19 @@ def horizontal(sub, color=NAVY, sub_color=NAVY, phone=None):
     content_h = max(fish_h, col_h)
     fish_top = pad + (content_h - fish_h) / 2
     col_top = pad + (content_h - col_h) / 2
-    tx = pad + fish_w + gap
-    body = f"""<g transform="translate({pad} {fish_top}) scale({k}) translate(0 -26)">
+    if phone:
+        # 심볼(생선+물결) 실제 잉크 높이를 글씨 세 줄 높이에 맞춘다
+        ink_x0, ink_y0, ink_w, ink_h = 10.5, 28.5, 101, 78.5  # 생선+물결 외곽(선 두께 포함)
+        k = col_h / ink_h
+        fish_w = ink_w * k
+        fish_top = col_top - (ink_y0 - 26) * k
+        fish_x = pad - ink_x0 * k
+        content_h = col_h
+        tx = pad + fish_w + 58
+    else:
+        fish_x = pad
+        tx = pad + fish_w + gap
+    body = f"""<g transform="translate({fish_x} {fish_top}) scale({k}) translate(0 -26)">
   {fish(color, RED)}{wave(color)}</g>
 {text_path("정현상회", tx, col_top, word_size, -word_size * 0.02, color, 1.12)}"""
     if phone:
@@ -109,6 +120,7 @@ def horizontal(sub, color=NAVY, sub_color=NAVY, phone=None):
         body += "\n" + text_path(phone, tx, y + small_size + g2, phone_size,
                                   justify(phone, phone_size, ww), color)
         W = tx + ww + pad
+        return W, content_h + 2 * pad, body
     else:
         sw = text_width(sub, small_size, small_size * 0.25)
         body += "\n" + text_path(sub, tx, col_top + word_size + 22, small_size, small_size * 0.25, sub_color)
