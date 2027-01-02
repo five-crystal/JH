@@ -69,7 +69,8 @@ def line_map(m, w, h, pad=30):
                             outline=WHITE if main or b.get("dark") else SOFT, width=6 if main else 3)
         f = pret("Bold" if main else "Medium", b.get("size", 34))
         lines = [l for l in b["label"].split("\n") if l]
-        ty = (Y(y0) + Y(y1)) / 2 - len(lines) * f.size * 0.62
+        cy = Y(b["label_y"]) if b.get("label_y") else (Y(y0) + Y(y1)) / 2
+        ty = cy - len(lines) * f.size * 0.62
         for line in lines:
             d.text(((X(x0) + X(x1)) / 2 - f.getlength(line) / 2, ty), line, font=f,
                    fill=WHITE if main or b.get("dark") else SOFT)
@@ -95,6 +96,18 @@ def line_map(m, w, h, pad=30):
     d.rounded_rectangle((ex - bw / 2, ey - bh / 2, ex + bw / 2, ey + bh / 2), radius=12, fill=RED)
     for i, t in enumerate(("5번", "출구")):
         d.text((ex - fs.getlength(t) / 2, ey - 38 + i * 38), t, font=fs, fill=WHITE)
+    # 정현상회 위치: 노란 핀 + 이름표
+    if m.get("shop"):
+        sx, sy = X(m["shop"]["at"][0]), Y(m["shop"]["at"][1])
+        r = 26
+        d.ellipse((sx - r, sy - r - 30, sx + r, sy + r - 30), fill=YELLOW)
+        d.polygon([(sx - 20, sy - 14), (sx + 20, sy - 14), (sx, sy + 18)], fill=YELLOW)
+        d.ellipse((sx - 10, sy - 40, sx + 10, sy - 20), fill=(30, 30, 30, 255))
+        fl = pret("Black", 34)
+        lab = m["shop"]["label"]
+        lw = fl.getlength(lab)
+        d.rounded_rectangle((sx + 36, sy - 52, sx + 36 + lw + 28, sy), radius=10, fill=YELLOW)
+        d.text((sx + 50, sy - 48), lab, font=fl, fill=(30, 30, 30, 255))
     # 안내 문구: {강조}는 노랑
     for note in m.get("notes", []):
         nx, ny = X(note["at"][0]), Y(note["at"][1])
