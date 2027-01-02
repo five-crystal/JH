@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from make_newyear import CREAM, GOLD, RED, enhance
+from make_newyear import CREAM, GOLD, RED, enhance  # noqa: F401
 from make_notice import pret, song
 
 ROOT = Path(__file__).parent.parent / "2027-01-02_newyear"
