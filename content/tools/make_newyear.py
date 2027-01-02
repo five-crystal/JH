@@ -66,7 +66,7 @@ def cx(d, y, text, f, fill):
     d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
 
-BIG_FONT = ("pret", "Black", 0)  # (종류, 굵기, 글자 사이 간격)
+BIG_FONT = ("brush", "", 0)  # (종류, 굵기, 글자 사이 간격). 사장님이 붓글씨로 고름
 
 
 def big_font(size):
@@ -119,7 +119,7 @@ def chrome(img, page, total):
 
 def slide1():
     img = background("daebangeo_plate.jpg", 0.5, 0.33, 1.05, start=0.22, strength=250)
-    outline(img, 640, "2027", 300, width=6)
+    outline(img, 600, "2027", 380, width=6)
     d = ImageDraw.Draw(img)
     tag(d, 958, "정미년 새해")
     cx(d, 1040, "새해 복 많이 받으세요", pret("Black", 88), WHITE)
@@ -143,7 +143,7 @@ def slide2():
 
 def slide3():
     img = background("daebangeo_plate.jpg", 0.5, 0.36, 1.05, start=0.0, strength=120, blur=8, dim=120)
-    outline(img, 150, "예약", 240)
+    outline(img, 110, "예약", 320)
     d = ImageDraw.Draw(img)
     tag(d, 440, "예약은 인어교주해적단 앱에서")
     cx(d, 530, "올 한 해도 건강하고 맛있게", pret("Black", 72), WHITE)
