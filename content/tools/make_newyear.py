@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
-from make_notice import pret
+from make_notice import pret, song
 
 ROOT = Path(__file__).parent.parent / "2027-01-02_newyear"
 OUT = ROOT / "newyear"
@@ -66,13 +66,31 @@ def cx(d, y, text, f, fill):
     d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
 
+BIG_FONT = ("pret", "Black", 0)  # (종류, 굵기, 글자 사이 간격)
+
+
+def big_font(size):
+    kind, weight, _ = BIG_FONT
+    if kind == "song":
+        return song(size)
+    if kind == "brush":
+        from make_notice import FONT_DIR
+        from PIL import ImageFont
+        return ImageFont.truetype(str(FONT_DIR / "EastSeaDokdo-Regular.ttf"), size)
+    return pret(weight, size)
+
+
 def outline(img, y, text, size, width=5):
-    """꽉 찬 흰 글씨(뒤에 어두운 번짐)."""
-    f = pret("Black", size)
+    """꽉 찬 흰 글씨(뒤에 어두운 번짐). 글씨체는 BIG_FONT로 바꾼다."""
+    f = big_font(size)
+    sp = BIG_FONT[2]
     outer, inner = Image.new("L", (W, H), 0), Image.new("L", (W, H), 0)
-    x = (W - ImageDraw.Draw(outer).textlength(text, font=f)) / 2
-    ImageDraw.Draw(outer).text((x, y), text, font=f, fill=255, stroke_width=width, stroke_fill=255)
-    ImageDraw.Draw(inner).text((x, y), text, font=f, fill=255)
+    tw = sum(f.getlength(c) for c in text) + sp * (len(text) - 1)
+    x = (W - tw) / 2
+    for c in text:
+        ImageDraw.Draw(outer).text((x, y), c, font=f, fill=255, stroke_width=width, stroke_fill=255)
+        ImageDraw.Draw(inner).text((x, y), c, font=f, fill=255)
+        x += f.getlength(c) + sp
     glow = outer.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.75))
     img.paste(Image.new("RGBA", (W, H), (*SHADE, 255)), (0, 0), glow)  # 사진 위에서도 읽히게 어두운 번짐
     img.paste(Image.new("RGBA", (W, H), (*WHITE, 255)), (0, 0), inner)  # 테두리 없이 꽉 찬 흰 글씨
