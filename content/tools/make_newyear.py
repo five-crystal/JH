@@ -67,7 +67,7 @@ def cx(d, y, text, f, fill):
 
 
 def outline(img, y, text, size, width=5):
-    """속이 빈 금색 윤곽 글씨."""
+    """속이 빈 흰색 윤곽 글씨."""
     f = pret("Black", size)
     outer, inner = Image.new("L", (W, H), 0), Image.new("L", (W, H), 0)
     x = (W - ImageDraw.Draw(outer).textlength(text, font=f)) / 2
@@ -75,7 +75,7 @@ def outline(img, y, text, size, width=5):
     ImageDraw.Draw(inner).text((x, y), text, font=f, fill=255)
     glow = outer.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.75))
     img.paste(Image.new("RGBA", (W, H), (*SHADE, 255)), (0, 0), glow)  # 사진 위에서도 읽히게 어두운 번짐
-    img.paste(Image.new("RGBA", (W, H), (*GOLD, 255)), (0, 0), ImageChops.subtract(outer, inner))
+    img.paste(Image.new("RGBA", (W, H), (*WHITE, 255)), (0, 0), ImageChops.subtract(outer, inner))
 
 
 def tag(d, y, text):
@@ -100,14 +100,14 @@ def chrome(img, page, total):
 
 
 def slide1():
-    img = background("moduem_plate.jpg", 0.6, 0.56, 1.3, warm=-0.04)
-    outline(img, 640, "2027", 300)
+    img = background("daebangeo_plate.jpg", 0.5, 0.33, 1.05, start=0.22, strength=250)
+    outline(img, 640, "2027", 300, width=6)
     d = ImageDraw.Draw(img)
     tag(d, 958, "정미년 새해")
     cx(d, 1040, "새해 복 많이 받으세요", pret("Black", 88), WHITE)
     cx(d, 1168, "올해도 싱싱한 한 접시로 보답할게요", pret("Medium", 36), SOFT)
-    cx(d, 1262, "정현상회 · 연안부두 어시장 50년", pret("Medium", 26), DIM)
-    chrome(img, 1, 3)
+    cx(d, 1262, "정현상회 · 원산지: 방어(일본산)", pret("Medium", 26), DIM)
+    chrome(img, 1, 2)
     return img.convert("RGB")
 
 
@@ -159,13 +159,15 @@ def slide3():
         y += 86
     cx(d, 1120, "집에서 받고 싶으면 포장 대신 퀵배달 선택!", pret("Medium", 34), GOLD)
     cx(d, 1262, "정현상회 · 연안부두 종합어시장 5번 출구 · 원산지: 방어(일본산)", pret("Medium", 24), DIM)
-    chrome(img, 3, 3)
+    chrome(img, 2, 2)
     return img.convert("RGB")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, fn in enumerate((slide1, slide2, slide3), 1):
+    for old in OUT.glob("*.png"):
+        old.unlink()
+    for i, fn in enumerate((slide1, slide3), 1):  # 2장(제철)은 빼기로 함
         p = OUT / f"{i:02d}.png"
         fn().save(p, optimize=True)
         print(p)
