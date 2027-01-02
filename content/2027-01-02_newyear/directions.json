@@ -1,0 +1,54 @@
+{
+  "output_dir": "directions",
+  "logo": "../brand/logo_horizontal_white.png",
+  "logo_large": "../brand/logo_stacked_white.png",
+  "slides": [
+    {
+      "photo": "source/entrance_exit5.jpg",
+      "enhance": {
+        "brightness": 1.05,
+        "contrast": 1.04
+      },
+      "focus_y": 0.42,
+      "text_position": "bottom",
+      "kicker": "찾아오시는 길",
+      "headline": "연안부두 어시장\n{5번 출구}로 오세요",
+      "sub": "주차부터 가게까지,\n넘겨서 확인해 보세요"
+    },
+    {
+      "photo": "source/shop_tank.jpg",
+      "blur": 10,
+      "dim": 0.62,
+      "text_position": "top",
+      "text_y": 180,
+      "kicker": "약도",
+      "headline": "주차장에서\n{5번 출구}까지",
+      "headline_size": 72,
+      "card": "source/map_card.png",
+      "card_width": 760,
+      "card_y": 440
+    },
+    {
+      "photo": "source/shop_sign.jpg",
+      "enhance": {
+        "brightness": 1.05,
+        "contrast": 1.04
+      },
+      "focus_y": 0.3,
+      "text_position": "bottom",
+      "kicker": "5번 출구로 들어오면",
+      "headline": "{녹차호떡집} 지나\n바로 정현상회",
+      "sub": "간판과 수조가 보이면 도착이에요"
+    },
+    {
+      "photo": "source/shop_tank.jpg",
+      "blur": 6,
+      "dim": 0.5,
+      "text_position": "center",
+      "headline": "오시기 전에\n{알아 두세요}",
+      "sub": "붐빌 땐 건너편 {공영주차장}\n평일·이른 시간이 여유로워요\n{010-7433-1146}",
+      "footer": "연안부두 종합어시장 5번 출구 · 정현상회",
+      "big_logo": true
+    }
+  ]
+}

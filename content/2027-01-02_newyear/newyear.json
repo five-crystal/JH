@@ -1,0 +1,54 @@
+{
+  "output_dir": "newyear",
+  "logo": "../brand/logo_horizontal_white.png",
+  "logo_large": "../brand/logo_stacked_white.png",
+  "slides": [
+    {
+      "photo": "source/moduem_plate.jpg",
+      "enhance": {
+        "auto": 0.5,
+        "brightness": 1.1,
+        "contrast": 1.05,
+        "color": 1.08,
+        "warm": -0.04,
+        "sharpness": 1.2
+      },
+      "zoom": 1.36,
+      "focus_x": 0.6,
+      "focus_y": 0.56,
+      "text_position": "bottom",
+      "kicker": "2027 정미년 새해",
+      "headline": "새해 복\n{많이 받으세요}",
+      "sub": "올해도 정현상회가\n싱싱한 한 접시로 보답할게요"
+    },
+    {
+      "photo": "source/daebangeo_plate.jpg",
+      "enhance": {
+        "auto": 0.5,
+        "brightness": 1.08,
+        "contrast": 1.05,
+        "color": 1.05,
+        "sharpness": 1.2
+      },
+      "zoom": 1.05,
+      "focus_x": 0.5,
+      "focus_y": 0.36,
+      "text_position": "bottom",
+      "kicker": "새해 첫 회는",
+      "headline": "기름 오른\n{제철 대방어}로",
+      "sub": "두툼하게 썰어\n한 접시 가득 담아 드려요",
+      "footer": "원산지: 방어(일본산)"
+    },
+    {
+      "photo": "source/daebangeo_plate.jpg",
+      "focus_y": 0.36,
+      "blur": 6,
+      "dim": 0.5,
+      "text_position": "center",
+      "headline": "올 한 해도\n{건강하고 맛있게}",
+      "sub": "전화·문자로 예약하시면\n시간 맞춰 준비해 둘게요\n{010-7433-1146}",
+      "footer": "연안부두 종합어시장 5번 출구 · 원산지: 방어(일본산)",
+      "big_logo": true
+    }
+  ]
+}

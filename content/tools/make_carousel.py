@@ -108,6 +108,21 @@ def render_slide(slide, index, total, base_dir, spec_opts):
         img = Image.open(base_dir / slide["photo"]).convert("RGB")
         if slide.get("rotate"):
             img = img.rotate(slide["rotate"], resample=Image.BICUBIC, expand=False)
+        if slide.get("enhance"):  # 어두운 사진 밝기·대비·색감 보정
+            from PIL import ImageEnhance, ImageOps
+            e = slide["enhance"]
+            if e.get("auto"):
+                img = ImageOps.autocontrast(img, cutoff=e["auto"])
+            for key, cls in (("brightness", ImageEnhance.Brightness), ("contrast", ImageEnhance.Contrast),
+                             ("color", ImageEnhance.Color), ("sharpness", ImageEnhance.Sharpness)):
+                if key in e:
+                    img = cls(img).enhance(e[key])
+            if e.get("warm") is not None:  # 노란 실내 조명을 덜어 낸다(음수: 차갑게)
+                r, g, bl = img.split()
+                k = e["warm"]
+                r = r.point(lambda v: max(0, min(255, round(v * (1 + k)))))
+                bl = bl.point(lambda v: max(0, min(255, round(v * (1 - k)))))
+                img = Image.merge("RGB", (r, g, bl))
         canvas = cover(img, slide.get("focus_x", 0.5), slide.get("focus_y", 0.5), slide.get("zoom", 1.0))
         if slide.get("blur"):
             canvas = canvas.filter(ImageFilter.GaussianBlur(slide["blur"]))
@@ -119,6 +134,14 @@ def render_slide(slide, index, total, base_dir, spec_opts):
     canvas = Image.alpha_composite(canvas, gradient(pos, slide.get("shade", 0.92)))
     if slide.get("dim"):
         canvas = Image.alpha_composite(canvas, Image.new("RGBA", (W, H), (*THEME["shade"], int(255 * slide["dim"]))))
+    if slide.get("card"):  # 약도 같은 카드 이미지를 사진 위에 얹는다
+        card = Image.open(base_dir / slide["card"]).convert("RGBA")
+        cw = slide.get("card_width", 900)
+        card = card.resize((cw, round(card.height * cw / card.width)), Image.LANCZOS)
+        m = Image.new("L", card.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, *card.size), radius=28, fill=255)
+        card.putalpha(m)
+        paste_with_shadow(canvas, card, ((W - cw) // 2, slide.get("card_y", 420)))
     plain = ImageDraw.Draw(canvas)
     text_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shadow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
