@@ -67,7 +67,7 @@ def cx(d, y, text, f, fill):
 
 
 def outline(img, y, text, size, width=5):
-    """속이 빈 흰색 윤곽 글씨."""
+    """꽉 찬 흰 글씨(뒤에 어두운 번짐)."""
     f = pret("Black", size)
     outer, inner = Image.new("L", (W, H), 0), Image.new("L", (W, H), 0)
     x = (W - ImageDraw.Draw(outer).textlength(text, font=f)) / 2
@@ -75,7 +75,7 @@ def outline(img, y, text, size, width=5):
     ImageDraw.Draw(inner).text((x, y), text, font=f, fill=255)
     glow = outer.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.75))
     img.paste(Image.new("RGBA", (W, H), (*SHADE, 255)), (0, 0), glow)  # 사진 위에서도 읽히게 어두운 번짐
-    img.paste(Image.new("RGBA", (W, H), (*WHITE, 255)), (0, 0), ImageChops.subtract(outer, inner))
+    img.paste(Image.new("RGBA", (W, H), (*WHITE, 255)), (0, 0), inner)  # 테두리 없이 꽉 찬 흰 글씨
 
 
 def tag(d, y, text):
