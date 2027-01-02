@@ -140,7 +140,8 @@ def render_slide(slide, index, total, base_dir, spec_opts):
         card = card.resize((cw, round(card.height * cw / card.width)), Image.LANCZOS)
         m = Image.new("L", card.size, 0)
         ImageDraw.Draw(m).rounded_rectangle((0, 0, *card.size), radius=28, fill=255)
-        card.putalpha(m)
+        from PIL import ImageChops
+        card.putalpha(ImageChops.multiply(card.getchannel("A"), m))  # 투명 약도는 투명 그대로
         paste_with_shadow(canvas, card, ((W - cw) // 2, slide.get("card_y", 420)))
     plain = ImageDraw.Draw(canvas)
     text_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
