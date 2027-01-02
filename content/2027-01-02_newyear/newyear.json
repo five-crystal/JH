@@ -1,7 +1,5 @@
 {
   "output_dir": "newyear",
-  "logo": "../brand/brush/jhs_brush_white_mark.png",
-  "logo_large": "../brand/brush/jhs_brush_white_full.png",
   "slides": [
     {
       "photo": "source/moduem_plate.jpg",
@@ -46,11 +44,11 @@
       "dim": 0.5,
       "text_position": "center",
       "headline": "올 한 해도\n{건강하고 맛있게}",
-      "sub": "전화·문자로 예약하시면\n시간 맞춰 준비해 둘게요",
-      "footer": "연안부두 종합어시장 5번 출구 · 원산지: 방어(일본산)",
-      "big_logo": true
+      "sub": "전화·문자로 예약하시면\n시간 맞춰 준비해 둘게요\n{010-7433-1146}",
+      "footer": "정현상회 · 연안부두 종합어시장 5번 출구 · 원산지: 방어(일본산)",
+      "big_logo": true,
+      "headline_size": 92
     }
   ],
-  "logo_width": 290,
-  "logo_large_width": 640
+  "no_logo": true
 }

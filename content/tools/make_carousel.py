@@ -155,7 +155,7 @@ def render_slide(slide, index, total, base_dir, spec_opts):
         lw = spec_opts.get("logo_width", 330)
         logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
         paste_with_shadow(canvas, logo, (48, 48))
-    elif not logo_path:
+    elif not logo_path and not spec_opts.get("no_logo"):
         tag_font = font("Bold", 30)
         tag = "정현상회 · 연안부두 어시장 50년"
         tw = plain.textlength(tag, font=tag_font)

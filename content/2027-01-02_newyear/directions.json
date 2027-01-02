@@ -1,7 +1,5 @@
 {
   "output_dir": "directions",
-  "logo": "../brand/brush/jhs_brush_white_mark.png",
-  "logo_large": "../brand/brush/jhs_brush_white_full.png",
   "slides": [
     {
       "photo": "source/entrance_exit5.jpg",
@@ -20,13 +18,13 @@
       "blur": 10,
       "dim": 0.72,
       "text_position": "top",
-      "text_y": 240,
+      "text_y": 150,
       "kicker": "약도",
       "headline": "주차장에서\n{5번 출구}까지",
       "headline_size": 72,
       "card": "source/map_line.png",
       "card_width": 820,
-      "card_y": 480
+      "card_y": 400
     },
     {
       "photo": "source/shop_sign.jpg",
@@ -46,11 +44,11 @@
       "dim": 0.5,
       "text_position": "center",
       "headline": "오시기 전에\n{알아 두세요}",
-      "sub": "붐빌 땐 건너편 {공영주차장}\n평일·이른 시간이 여유로워요",
+      "sub": "붐빌 땐 건너편 {공영주차장}\n평일·이른 시간이 여유로워요\n{010-7433-1146}",
       "footer": "연안부두 종합어시장 5번 출구 · 정현상회",
-      "big_logo": true
+      "big_logo": true,
+      "headline_size": 92
     }
   ],
-  "logo_width": 290,
-  "logo_large_width": 640
+  "no_logo": true
 }
